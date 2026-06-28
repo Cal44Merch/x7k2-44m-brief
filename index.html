@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Why we track 10 things, not 40 — 44m</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<style>
+:root{
+  --bg:#f4f1ea; --card:#ffffff; --ink:#1d1d1f; --ink-soft:#424245;
+  --ink-quiet:#6e6e73; --ink-faint:#86868b; --line:#e3e0d8; --line-soft:#eeece6;
+  --green:#29933a; --green-soft:#e8f5ea; --blue:#0071e3; --blue-soft:#e9f2fd;
+  --warm:#c77d2a; --warm-soft:#f7ecdd; --red:#c8372d; --red-soft:#fbeae8;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 12px 40px rgba(60,50,30,.07);
+  --radius:18px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Inter",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  line-height:1.6; -webkit-font-smoothing:antialiased; font-weight:400;
+  padding:48px 20px 80px;
+}
+.card{
+  max-width:940px; margin:0 auto; background:var(--card);
+  border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:56px clamp(24px,5vw,72px);
+}
+.eyebrow{
+  font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--warm); margin:0 0 14px;
+}
+h1{
+  font-size:clamp(30px,5vw,44px); line-height:1.1; font-weight:700;
+  letter-spacing:-.02em; margin:0 0 8px;
+}
+.sub{font-size:18px; color:var(--ink-quiet); margin:0 0 36px; max-width:62ch;}
+.verdict{
+  background:#faf8f3; border:1px solid var(--line);
+  border-left:4px solid var(--ink); border-radius:12px;
+  padding:22px 26px; margin:0 0 44px; font-size:19px; line-height:1.5;
+}
+.verdict strong{font-weight:700;}
+h2{
+  font-size:13px; font-weight:700; letter-spacing:.07em; text-transform:uppercase;
+  color:var(--ink-faint); margin:52px 0 4px;
+}
+.lead{font-size:22px; font-weight:600; letter-spacing:-.01em; margin:0 0 18px; line-height:1.3;}
+p{margin:0 0 16px; color:var(--ink-soft);}
+.dim{color:var(--ink-quiet);}
+.note{font-size:14px; color:var(--ink-quiet);}
+/* sketch */
+.sketch-wrap{margin:8px 0 6px; text-align:center;}
+.sketch-q{font-family:"Caveat",cursive; font-size:26px; color:var(--ink-soft); margin:0 0 6px;}
+svg#funnel{width:100%; height:auto; max-width:860px;}
+.sketch-pay{font-size:16px; color:var(--ink-quiet); max-width:60ch; margin:10px auto 0;}
+.sketch-pay strong{color:var(--ink); font-weight:600;}
+/* event table */
+.evt{width:100%; border-collapse:collapse; margin:6px 0 8px; font-size:15.5px;}
+.evt th{
+  text-align:left; font-size:12px; font-weight:600; letter-spacing:.05em;
+  text-transform:uppercase; color:var(--ink-faint); padding:0 14px 10px; border-bottom:1px solid var(--line);
+}
+.evt td{padding:13px 14px; border-bottom:1px solid var(--line-soft); vertical-align:top; color:var(--ink-soft);}
+.evt td:first-child{font-weight:600; color:var(--ink); white-space:nowrap;}
+.evt tr:last-child td{border-bottom:none;}
+.evt .code{
+  display:block; font-size:12px; color:var(--ink-faint); font-weight:400;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; margin-top:3px;
+}
+.macro td{background:var(--green-soft);}
+.macro td:first-child{color:var(--green);}
+/* two-up why */
+.why{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:6px 0 8px;}
+@media(max-width:640px){.why{grid-template-columns:1fr;}}
+.why .box{border:1px solid var(--line); border-radius:12px; padding:20px 22px;}
+.why .box h3{margin:0 0 6px; font-size:16px; font-weight:700;}
+.why .box p{margin:0; font-size:15px;}
+.cut{font-family:"Caveat",cursive; font-size:21px; color:var(--red); margin-top:14px;}
+/* reports */
+.reports{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:8px 0 0;}
+@media(max-width:640px){.reports{grid-template-columns:1fr;}}
+.rep{border:1px solid var(--line); border-radius:12px; padding:20px 22px; background:#fcfbf8;}
+.rep .tag{font-size:12px; font-weight:600; color:var(--warm); letter-spacing:.04em; text-transform:uppercase;}
+.rep h3{margin:6px 0 6px; font-size:17px; font-weight:700;}
+.rep p{margin:0; font-size:14.5px; color:var(--ink-soft);}
+.rep .ex{display:block; margin-top:10px; font-size:13.5px; color:var(--ink-quiet); font-style:italic;}
+.foot{margin-top:54px; padding-top:22px; border-top:1px solid var(--line); font-size:13px; color:var(--ink-faint);}
+.foot strong{color:var(--ink-quiet); font-weight:600;}
+.glossary{background:#faf8f3; border:1px dashed var(--line); border-radius:10px; padding:14px 18px; font-size:14.5px; color:var(--ink-soft); margin:0 0 30px;}
+.glossary b{color:var(--ink);}
+/* traffic light */
+.tl{display:flex; border-radius:12px; overflow:hidden; border:1px solid var(--line); margin:18px 0 14px;}
+.tl div{padding:16px 14px; text-align:center;}
+.tl .r{background:var(--red-soft); flex:1;}
+.tl .a{background:var(--warm-soft); flex:1;}
+.tl .g{background:var(--green-soft); flex:1.5;}
+.tl b{display:block; font-size:15px; font-weight:700; margin-bottom:3px;}
+.tl .r b{color:#a32a22;} .tl .a b{color:#9a5e16;} .tl .g b{color:#1c7a2c;}
+.tl span{font-size:13px; color:var(--ink-quiet); line-height:1.4; display:block;}
+.tl .g span{color:#3c7a48;}
+.band{background:var(--warm-soft); border:1px solid #ecd9bf; border-radius:12px; padding:18px 24px; margin:18px 0 4px; font-size:16px; color:#7a531c;}
+.band strong{color:#5e3f12; font-weight:700;}
+</style>
+</head>
+<body>
+<div class="card">
+
+  <p class="eyebrow">44m · Website tracking, explained</p>
+  <h1>Why we track 10 things, not 40</h1>
+  <p class="sub">A plain-English walkthrough of what our website measures, why that short list, and the reports it gives us — written so anyone can follow it.</p>
+
+  <div class="glossary">
+    One word first. An <b>“event”</b> is just a note the website writes down every time a visitor does something that matters — lands on a page, adds an item to a quote, sends an enquiry. Tracking = deciding which notes are worth keeping.
+  </div>
+
+  <div class="verdict">
+    <strong>Don’t track everything.</strong> Track the ~10 moments that make up one customer journey — and, at the enquiry, record <strong>which advert sent that person</strong>. The pile of clicks isn’t the prize. Knowing <strong>which ads turn into paying customers</strong> is.
+  </div>
+
+  <!-- ================= THE SKETCH ================= -->
+  <h2>The whole idea on one napkin</h2>
+  <div class="sketch-wrap">
+    <p class="sketch-q">A visitor moves down a funnel — and the money loops back to tell us where to spend.</p>
+    <!--
+      LAYOUT PLAN (viewBox 0 0 860 640)
+      Funnel center x=400. 5 bands, continuous, y boundaries 70/140/210/280/350/420, half-widths 230,200,168,135,100,70.
+        band mids y: 105,175,245,315,385.  stage5 = macro (green).
+      Funnel tip (400,420) -> connector -> money zone rounded rect x250-550 y470-545.
+      Loop arrow: from money zone left (250,508) sweep left to x~70 up to funnel top-left (175,92), arrowhead pointing up-right into funnel.
+      Right brace: vertical line x=638 y92->414 with end ticks; text block x=656.
+      All geometry via rough.js into #rough-layer; all text as <text> on top (Caveat).
+    -->
+    <svg id="funnel" viewBox="0 0 860 640" role="img" aria-label="Funnel of website events with a money loop feeding back to ad spend">
+      <g id="rough-layer"></g>
+
+      <!-- stage labels (friendly + code) -->
+      <text x="400" y="100" text-anchor="middle" font-family="Caveat,cursive" font-size="25" font-weight="700" fill="#1d1d1f">They arrive</text>
+      <text x="400" y="121" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" fill="#86868b">page_view</text>
+
+      <text x="400" y="170" text-anchor="middle" font-family="Caveat,cursive" font-size="25" font-weight="700" fill="#1d1d1f">They browse products</text>
+      <text x="400" y="191" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" fill="#86868b">view_item_list · view_item · search</text>
+
+      <text x="400" y="240" text-anchor="middle" font-family="Caveat,cursive" font-size="25" font-weight="700" fill="#1d1d1f">They add to a quote</text>
+      <text x="400" y="261" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" fill="#86868b">add_to_cart · view_cart</text>
+
+      <text x="400" y="310" text-anchor="middle" font-family="Caveat,cursive" font-size="25" font-weight="700" fill="#1d1d1f">They start the enquiry</text>
+      <text x="400" y="331" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" fill="#86868b">begin_checkout</text>
+
+      <text x="400" y="380" text-anchor="middle" font-family="Caveat,cursive" font-size="26" font-weight="700" fill="#1c7a2c">They send the enquiry</text>
+      <text x="400" y="401" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" fill="#3a9a48">generate_lead — the one that matters</text>
+
+      <!-- money zone: grade every lead -->
+      <text x="400" y="462" text-anchor="middle" font-family="Caveat,cursive" font-size="23" font-weight="700" fill="#1d1d1f">Then we grade every lead</text>
+      <text x="308" y="535" text-anchor="middle" font-family="Caveat,cursive" font-size="18" font-weight="600" fill="#a32a22">wrong fit</text>
+      <text x="425" y="535" text-anchor="middle" font-family="Caveat,cursive" font-size="18" font-weight="600" fill="#9a5e16">maybe</text>
+      <text x="542" y="531" text-anchor="middle" font-family="Caveat,cursive" font-size="18" font-weight="700" fill="#1c7a2c">right person · hot</text>
+      <text x="542" y="551" text-anchor="middle" font-family="Caveat,cursive" font-size="18" font-weight="700" fill="#1c7a2c">↑ paying £ = best</text>
+
+      <!-- right brace label -->
+      <text x="660" y="232" font-family="Caveat,cursive" font-size="22" font-weight="600" fill="#424245">Every step is</text>
+      <text x="660" y="256" font-family="Caveat,cursive" font-size="22" font-weight="600" fill="#424245">a question:</text>
+      <text x="660" y="282" font-family="Caveat,cursive" font-size="20" fill="#6e6e73">how many got here?</text>
+      <text x="660" y="304" font-family="Caveat,cursive" font-size="20" fill="#6e6e73">where do we</text>
+      <text x="660" y="326" font-family="Caveat,cursive" font-size="20" fill="#6e6e73">lose people?</text>
+
+      <!-- loop label -->
+      <text x="78" y="310" font-family="Caveat,cursive" font-size="21" font-weight="700" fill="#c77d2a" transform="rotate(-90 78 310)">the loop: buy more of the ads that bring green leads &amp; £</text>
+    </svg>
+    <p class="sketch-pay"><strong>That’s the entire strategy.</strong> The ~10 events build the funnel; the gaps between steps are the questions we answer; we grade every lead red→green; and recording the advert at the enquiry lets the result loop back — so we buy more of the ads that bring the right people and the money.</p>
+  </div>
+
+  <!-- ================= WHY 10 ================= -->
+  <h2>Ask 1 — Why ~10, not 40</h2>
+  <p class="lead">Because more notes ≠ more answers. A long list mostly adds noise and maintenance.</p>
+  <div class="why">
+    <div class="box">
+      <h3>Start from the question, not the event</h3>
+      <p>We don’t ask “what could we measure?” (the answer is endless). We ask “what do we need to <em>decide</em>?” — then keep only the events that help. Three or four questions drive the whole list.</p>
+    </div>
+    <div class="box">
+      <h3>At our stage, volume is tiny</h3>
+      <p>Pre-launch, 40 events spread across a handful of visitors is 40 columns of almost nothing. Ten clear events we can actually read beats forty we can’t.</p>
+    </div>
+  </div>
+  <p class="cut">✗ Cut: “did they look at the product photo / scroll halfway?” — sounds useful, answers no real decision <em>as a number</em>. We <strong>watch</strong> that in Hotjar instead (see below), not count it.</p>
+  <p class="note dim">We can always add more later, when traffic and a specific question justify it. The short list is a starting point, not a ceiling.</p>
+
+  <!-- ================= THE LIST ================= -->
+  <h2>Ask 2 — The 10 we track, and what each tells us</h2>
+  <p class="dim">Read top to bottom — it’s the customer journey. Each one answers a question we’d otherwise be guessing at.</p>
+  <table class="evt">
+    <thead><tr><th>What the visitor does</th><th>What it tells us</th></tr></thead>
+    <tbody>
+      <tr><td>Lands on the site<span class="code">page_view</span></td><td>How many people show up, and from where.</td></tr>
+      <tr><td>Browses products<span class="code">view_item_list · view_item</span></td><td>Which products and categories actually pull interest.</td></tr>
+      <tr><td>Searches<span class="code">search · search_no_results</span></td><td>What people want — and, when they get no results, what we’re missing (the cheapest customer feedback there is).</td></tr>
+      <tr><td>Adds to a quote<span class="code">add_to_cart · view_cart · remove_from_cart</span></td><td>Real buying intent — the single most important mid-journey signal — and what they take back out.</td></tr>
+      <tr><td>Starts the enquiry<span class="code">begin_checkout</span></td><td>Where the serious leads begin — the top of the form.</td></tr>
+      <tr class="macro"><td>Sends the enquiry<span class="code">generate_lead</span></td><td><strong>The goal.</strong> A real lead — recorded with the advert that sent them, so we can later see if it became money.</td></tr>
+      <tr><td>Clicks phone / email<span class="code">webPhoneClick · webEmailClick</span></td><td>The other way people reach out. Already live today.</td></tr>
+    </tbody>
+  </table>
+  <p class="note dim">That’s the 10 (a couple of rows bundle close cousins). The phone/email clicks already work; the rest is what we’re adding.</p>
+
+  <!-- ================= TRAFFIC LIGHT ================= -->
+  <h2>The trick at low volume — grade every lead</h2>
+  <p class="lead">A paid order is the strongest signal there is. But early on we won’t have many — so we don’t sit and wait for them.</p>
+  <p>Every enquiry — even a plain contact-form message — is something you can <strong>traffic-light by hand</strong>: red, amber, or green. That judgement becomes the feedback we feed back into the ads, long before the sales data is thick enough to do it on its own.</p>
+  <div class="tl">
+    <div class="r"><b>🔴 Red</b><span>Junk, or clearly wrong — won’t ever buy promo products.</span></div>
+    <div class="a"><b>🟡 Amber</b><span>Not really our buyer — wrong role or industry — but not nothing.</span></div>
+    <div class="g"><b>🟢 Green</b><span>The right kind of person (job title, industry) <em>or</em> a serious, hot enquiry. <b style="display:inline">Top of green = a paying customer — and the highest-paying orders best of all.</b></span></div>
+  </div>
+  <p class="note dim">Green isn’t only “they paid.” A hot lead from exactly the right buyer that hasn’t closed <em>yet</em> still counts as green — it tells us the ad found the right person. The pinnacle within green is the paying customer, then the biggest spenders.</p>
+  <div class="band"><strong>Why it matters:</strong> at a small number of orders, real revenue alone is too thin to steer by. Hand-grading every lead green/amber/red lets us feed the loop with what we’ve actually got — so the ads start learning who the right people are from day one.</div>
+
+  <!-- ================= REPORTS ================= -->
+  <h2>Ask 3 — What we actually get out of it</h2>
+  <p class="lead">Ten events, four reports we can run on repeat.</p>
+  <div class="reports">
+    <div class="rep">
+      <span class="tag">The leak finder</span>
+      <h3>Where the funnel drops people</h3>
+      <p>Of everyone who browsed, how many added to a quote? Started the form? Finished it? The biggest fall-off is the thing to fix first.</p>
+      <span class="ex">“80% browse, 9% add, but only 2% finish the form → fix the form.”</span>
+    </div>
+    <div class="rep">
+      <span class="tag">The money map</span>
+      <h3>Which ads bring the right people</h3>
+      <p>Because the advert is recorded on each enquiry, we can see which channels bring green leads and won deals — not just which are cheap. The lead grade fills the gap until the £ data is thick.</p>
+      <span class="ex">“These clicks were cheapest, but those brought green leads &amp; £.”</span>
+    </div>
+    <div class="rep">
+      <span class="tag">The single number</span>
+      <h3>Value per visitor</h3>
+      <p>Put a £ value on every enquiry, divide by visitors. One score to judge any change or campaign: did it go up?</p>
+      <span class="ex">“Campaign A lifted value-per-visitor; B didn’t.”</span>
+    </div>
+    <div class="rep">
+      <span class="tag">The demand signal</span>
+      <h3>What people want that we don’t stock</h3>
+      <p>Every “searched and found nothing” is a customer telling us what to add next — a product, or a landing page.</p>
+      <span class="ex">“40 people searched ‘bamboo flasks’ — we don’t list them.”</span>
+    </div>
+  </div>
+
+  <!-- ================= HOTJAR / WHY ================= -->
+  <h2>One more layer — seeing the WHY</h2>
+  <p class="lead">The 10 events tell us <em>what</em> happened and <em>how many</em>. They don’t tell us <em>why</em>.</p>
+  <p>For the why, we add <strong>Hotjar</strong> — think of it as an anonymous CCTV-plus-heatmap for the website. It records (privately, no names) how real people move around, and paints a colour map of where they click, hover, and stop scrolling.</p>
+  <div class="why">
+    <div class="box">
+      <h3>The 10 events — the numbers</h3>
+      <p><strong>What &amp; how many.</strong> “9% added to a quote, 2% finished the form.” Counts you can chart and compare over time.</p>
+    </div>
+    <div class="box">
+      <h3>Hotjar — the picture</h3>
+      <p><strong>Why.</strong> Watch a session and <em>see</em> them rage-click a broken button, miss the price, or give up at field 4. Heatmaps show what they actually look at.</p>
+    </div>
+  </div>
+  <div class="band"><strong>It’s also our early telemetry.</strong> Hotjar covers the scroll / photo-view / “how far down did they get” detail visually — so we get that insight from day one <em>without</em> building a pile of fiddly tracking events for it. If a Hotjar finding ever raises a precise question worth counting, <em>then</em> we add the event. Watch first, count later.</p>
+
+  <p class="foot">
+    <strong>What this leaves out (on purpose):</strong> the technical plumbing — how the advert gets recorded, the pixels, the data warehouse — sits behind these reports and lives in the full project docs. This page is the “what and why,” not the “how.” &nbsp;·&nbsp; <strong>Source:</strong> 44m Event Strategy — expert + research pass, Jun 2026.
+  </p>
+
+</div>
+
+<script>
+(function(){
+  if (typeof rough === 'undefined') { console.error('rough.js failed to load'); return; }
+  var svg = document.getElementById('funnel');
+  var layer = document.getElementById('rough-layer');
+  var rc = rough.svg(svg);
+  var ink = '#1d1d1f', thin = '#9b958a';
+
+  // ---- funnel bands (continuous trapezoids), cx=400 ----
+  var cx = 400;
+  var ys = [70,140,210,280,350,420];
+  var hw = [230,200,168,135,100,70];
+  var fills = ['#f3f0e8','#f0ece2','#ecf3ed','#e8f2ed','#e2efe6','#dff0e4'];
+  for (var i=0;i<5;i++){
+    var yt=ys[i], yb=ys[i+1], wt=hw[i], wb=hw[i+1];
+    var pts=[[cx-wt,yt],[cx+wt,yt],[cx+wb,yb],[cx-wb,yb]];
+    var isMacro = (i===4);
+    layer.appendChild(rc.polygon(pts,{
+      stroke: isMacro? '#1c7a2c': ink,
+      strokeWidth: isMacro? 2.6:1.8,
+      roughness:1.5, bowing:0.8,
+      fill: isMacro? '#e8f5ea': fills[i],
+      fillStyle:'solid'
+    }));
+  }
+
+  // ---- connector funnel tip -> grading bar ----
+  layer.appendChild(rc.line(400,420,400,478,{stroke:ink,strokeWidth:1.8,roughness:1.2}));
+
+  // ---- grading bar: red / amber / green (x250..600, y478..516) ----
+  layer.appendChild(rc.rectangle(250,478,117,38,{stroke:'#c8372d',strokeWidth:2,roughness:1.3,bowing:0.5,fill:'#fbeae8',fillStyle:'solid'}));
+  layer.appendChild(rc.rectangle(367,478,117,38,{stroke:'#c77d2a',strokeWidth:2,roughness:1.3,bowing:0.5,fill:'#f7ecdd',fillStyle:'solid'}));
+  layer.appendChild(rc.rectangle(484,478,116,38,{stroke:'#1c7a2c',strokeWidth:2.4,roughness:1.3,bowing:0.5,fill:'#e8f5ea',fillStyle:'solid'}));
+
+  // ---- right brace: vertical line with end ticks ----
+  layer.appendChild(rc.line(638,92,638,414,{stroke:thin,strokeWidth:1.6,roughness:0.9,bowing:1}));
+  layer.appendChild(rc.line(638,92,628,98,{stroke:thin,strokeWidth:1.4,roughness:0.8}));
+  layer.appendChild(rc.line(638,414,628,408,{stroke:thin,strokeWidth:1.4,roughness:0.8}));
+  // little nub pointing to the question text
+  layer.appendChild(rc.line(638,253,652,253,{stroke:thin,strokeWidth:1.4,roughness:0.8}));
+
+  // ---- loop arrow: graded result -> sweep left -> up to funnel top-left ----
+  layer.appendChild(rc.path('M 400 516 C 190 560, 60 500, 60 320 C 60 170, 90 110, 175 92',{
+    stroke:'#c77d2a',strokeWidth:2.4,roughness:1.3,bowing:1,fill:'none'
+  }));
+  // arrowhead at top end (~175,92) pointing up-right into funnel
+  layer.appendChild(rc.line(175,92,162,98,{stroke:'#c77d2a',strokeWidth:2.2,roughness:0.8}));
+  layer.appendChild(rc.line(175,92,170,106,{stroke:'#c77d2a',strokeWidth:2.2,roughness:0.8}));
+})();
+</script>
+</body>
+</html>
